@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>வணக்கம் வந்தனம் | தமிழ் பாரம்பரிய அலங்கார பொருட்கள்</title>
+    <meta name="description"
+        content="Premium traditional Tamil decor products, auspicious ceremony supplies, and cultural celebration items rooted in heritage.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Tiro+Tamil:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Premium Loader -->
+    <div class="loader">
+        <img src="image.png" alt="வணக்கம் வந்தனம் Logo"
+            style="height: 100px; width: auto; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 15px rgba(255,179,0,0.4));">
+        <div class="loader-text font-tamil">
+            <span>வணக்கம்</span> <span class="text-gold">வந்தனம்</span>
+            <div class="loader-subtitle">பாரம்பரிய அலங்கார பொருட்கள்</div>
+        </div>
+        <div class="loader-progress"></div>
+    </div>
+
+    <!-- Canvas for Particle Animation -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower">
+        <svg class="cursor-progress" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent-gold)" stroke-width="2"
+                stroke-dasharray="283" stroke-dashoffset="283"></circle>
+        </svg>
+    </div>
+
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        
+        <!-- Floating Ornaments for "More Dots/Particles" feel -->
+        <div class="floating-ornament" style="top: 15%; left: 5%;">🪔</div>
+        <div class="floating-ornament" style="top: 35%; right: 8%;">✨</div>
+        <div class="floating-ornament" style="top: 65%; left: 10%;">🪷</div>
+        <div class="floating-ornament" style="bottom: 15%; right: 12%;">🌟</div>
+        <div class="floating-ornament" style="top: 85%; left: 50%;">✨</div>
+    </div>
+
+    <!-- Advanced Cursor Hover Reveal Image -->
+    <img src="" alt="" class="hover-preview-img" id="hoverPreviewImg">
+
+    <nav class="navbar">
+        <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="image.png" alt="Logo">
+            <span class="logo-text font-tamil magnetic" data-strength="30">வணக்கம் <span
+                    class="accent">வந்தனம்</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about" class="magnetic" data-strength="20">About</a></li>
+            <li><a href="#gallery" class="magnetic" data-strength="20">Products</a></li>
+            <li><a href="#services" class="magnetic" data-strength="20">Categories</a></li>
+            <li><a href="#why-us" class="magnetic" data-strength="20">Why Us</a></li>
+        </ul>
+        <a href="https://wa.me/919788742627" target="_blank" class="btn-primary magnetic" data-strength="40">Contact for
+            Purchase</a>
+
+        <div class="hamburger" id="hamburgerBtn">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <div class="mobile-menu-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="image.png" alt="Logo" style="height: 50px; width: auto;">
+                    <span class="logo-text font-serif">வணக்கம் <span class="accent">வந்தனம்</span></span>
+                </div>
+                <button class="mobile-close" id="mobileClose">&times;</button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Products</a></li>
+                <li><a href="#services">Categories</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact-us">Contact</a></li>
+            </ul>
+            <a href="https://wa.me/919788742627" target="_blank" class="btn-primary"
+                style="width:100%;text-align:center;margin-top:2rem;">Contact for Purchase</a>
+        </div>
+    </div>
+
+    <header class="hero">
+        <!-- Thoranam Animation -->
+        <div class="thoranam-wrapper" id="thoranamWrapper"></div>
+
+        <div class="hero-bg-wrapper">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80"
+                alt="Premium Decoration Collection" class="bg-img" />
+            <div class="hero-overlay"></div>
+            <div class="lens-flare"></div>
+            <div class="hero-noise"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="badge reveal-text">பாரம்பரிய அலங்காரம் • PREMIUM DECOR</div>
+            <h1 class="hero-title">
+                <div class="line-mask">
+                    <div class="line-content">CELEBRATION</div>
+                </div>
+                <div class="line-mask">
+                    <div class="line-content"><span class="italic-serif text-gold">SUPPLIES</span></div>
+                </div>
+            </h1>
+            <p class="hero-subtitle reveal-text delay-1">பாரம்பரிய குத்துவிளக்கு முதல் பலூன்கள் வரை. Buy premium
+                decoration supplies including balloons, traditional diyas, thoranams, and artificial marigolds online.
+            </p>
+            <div class="brand-signature reveal-text delay-1-5">
+                Party-na 🙏 <span class="text-gold">வணக்கம் வந்தனம்</span> dhaan !
+            </div>
+            <div class="hero-actions reveal-text delay-2">
+                <a href="#gallery" class="btn-primary glow-effect magnetic" data-strength="40">View Products</a>
+                <button class="btn-secondary play-btn magnetic" data-strength="30" id="openStylist">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                    </svg>
+                    Product Guide
+                </button>
+            </div>
+        </div>
+
+
+    </header>
+
+    <div class="hero-curtain"></div>
+
+    <div class="marquee-section relative-z">
+        <div class="marquee-content font-tamil">
+            <span>Party-na 🙏 வணக்கம் வந்தனம் dhaan !</span>
+            <span>✨</span>
+            <span>Party-na 🙏 வணக்கம் வந்தனம் dhaan !</span>
+            <span>✨</span>
+            <span>Party-na 🙏 வணக்கம் வந்தனம் dhaan !</span>
+            <span>✨</span>
+        </div>
+    </div>
+
+    <section id="categories" class="category-row-section relative-z">
+        <div class="category-container">
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892bc952f?auto=format&fit=crop&q=80" alt="Balloons" loading="lazy">
+                </div>
+                <span class="font-tamil">பலூன்கள்<br><small>Balloons</small></span>
+            </div>
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1605808361706-a41eb6064121?auto=format&fit=crop&q=80" alt="Thoranam" loading="lazy">
+                </div>
+                <span class="font-tamil">தோரணம்<br><small>Thoranams</small></span>
+            </div>
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1583939000240-690e17815336?auto=format&fit=crop&q=80" alt="Lamps" loading="lazy">
+                </div>
+                <span class="font-tamil">குத்துவிளக்கு<br><small>Brass Lamps</small></span>
+            </div>
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1606216492023-e51c8b939c36?auto=format&fit=crop&q=80" alt="Garlands" loading="lazy">
+                </div>
+                <span class="font-tamil">மாலைகள்<br><small>Garlands</small></span>
+            </div>
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" alt="Backdrops" loading="lazy">
+                </div>
+                <span class="font-tamil">பின்னணி<br><small>Backdrops</small></span>
+            </div>
+            <div class="category-item magnetic" data-strength="10">
+                <div class="category-circle">
+                    <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=60"
+                        alt="Rangoli" loading="lazy">
+                </div>
+                <span class="font-tamil">கோலம்<br><small>Rangoli</small></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Hero to About -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="#FFFFFF" />
+        </svg>
+    </div>
+
+    <section id="digital-heritage" class="digital-section relative-z">
+        <div class="digital-container reveal-on-scroll">
+            <div class="section-header text-center">
+                <h2 class="section-title">இணையவழி <span class="italic-serif gradient-text">பாரம்பரியம்</span></h2>
+                <div class="section-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-ornament">🏮</div>
+                    <div class="divider-line"></div>
+                </div>
+                <p class="section-subtitle">Digital Heritage • Bringing centuries of tradition to your modern screen.</p>
+            </div>
+            
+            <div class="about-narrative reveal-on-scroll">
+                <p class="premium-para">
+                    At <span class="highlight">Vanakam Vandhanam</span>, we believe that tradition should not be bound by distance or time. Our digital platform serves as a bridge between the **ancient artistry of Tamil Nadu** and your celebration, offering a meticulously curated showcase of premium decor. Every piece in our collection—from the intricate brass lamps hand-carved by master artisans to our temple-grade silk garlands—is a testament to our commitment to **absolute quality and cultural authenticity**. 
+                </p>
+                <p class="premium-para mt-4">
+                    By transitioning into a dedicated **Product Showcase**, we have prioritized a seamless digital experience where you can explore the finest heritage items with high-definition clarity. We ensure that the soul of tradition is preserved in every digital interaction, providing **secure global delivery**, **expert styling guidance**, and a **transparent inquiry process**. Whether you are planning a grand wedding or a quiet housewarming, our web platform brings the grandeur of the Chola era and the warmth of traditional Tamil hospitality directly to your fingertips, ensuring that your most sacred moments are adorned with the excellence they deserve.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: About to Stats -->
+    <div class="wave-divider flip">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="#FFFFFF" />
+        </svg>
+    </div>
+
+    <section id="why-us" class="stats-section parallax-section relative-z">
+        <div class="stats-container stagger-reveal reveal-on-scroll">
+            <div class="stat-item magnetic" data-strength="15">
+                <h3 class="counter" data-target="5000">0</h3><span>+</span>
+                <p>Orders Delivered</p>
+            </div>
+            <div class="stat-item magnetic" data-strength="15">
+                <h3 class="counter" data-target="500">0</h3><span>+</span>
+                <p>Premium Items</p>
+            </div>
+            <div class="stat-item magnetic" data-strength="15">
+                <h3 class="counter" data-target="100">0</h3><span>%</span>
+                <p>Happy Customers</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-cards-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">
+                <span class="split-parent"><span class="split-child">முழுமையான</span></span>
+                <span class="split-parent"><span class="split-child italic-serif gradient-text">அலங்கார
+                        தொகுப்புகள்</span></span>
+            </h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">DIY Combo Kits • Everything you need in one box for a perfect celebration.</p>
+        </div>
+        <div class="service-cards-grid">
+            <div class="service-category-card reveal-on-scroll magnetic" data-strength="5">
+                <div class="scc-image"><img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80" alt="Traditional Decor Kit" loading="lazy"></div>
+                <div class="scc-body">
+                    <h3>பாரம்பரிய அலங்கார பெட்டி</h3>
+                    <p>முழுமையான பாரம்பரிய அலங்கார பொருட்கள் • Complete traditional decor supply kit.</p>
+                    <div class="scc-tags"><span class="tag-grand">Bestseller</span><span class="tag-premium">Combo
+                            Box</span></div>
+                    <div class="scc-sub-list">
+                        <div class="scc-sub"><img src="https://images.unsplash.com/photo-1583939000240-690e17815336?auto=format&fit=crop&q=80" alt="Lamps">
+                            <div><strong>Brass Kuthuvilakku Pair</strong><small>Included in the box.</small></div>
+                        </div>
+                        <div class="scc-sub"><img src="https://images.unsplash.com/photo-1605808361706-a41eb6064121?auto=format&fit=crop&q=80" alt="Thoranam">
+                            <div><strong>Mango Leaf Thoranam (5m)</strong><small>Included in the box.</small></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary w-full mt-4 magnetic" data-strength="20">View Details</button>
+                </div>
+            </div>
+
+            <div class="service-category-card reveal-on-scroll magnetic" data-strength="5">
+                <div class="scc-image"><img src="https://images.unsplash.com/photo-1530103862676-de8892bc952f?auto=format&fit=crop&q=80" alt="Party Balloon Kit" loading="lazy"></div>
+                <div class="scc-body">
+                    <h3>கொண்டாட்ட பலூன் பெட்டி</h3>
+                    <p>மந்திர உலகம் போன்ற பலூன் அலங்காரம் • Magical themes and balloon kits for DIY party setups.</p>
+                    <div class="scc-tags"><span class="tag-elite">Premium</span><span class="tag-premium">Combo
+                            Box</span></div>
+                    <div class="scc-sub-list">
+                        <div class="scc-sub"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Balloons">
+                            <div><strong>200x Pastel Balloons</strong><small>Included in the box with pump.</small>
+                            </div>
+                        </div>
+                        <div class="scc-sub"><img
+                                src="https://images.unsplash.com/photo-1561571994-3c61c554181a?auto=format&fit=crop&q=60"
+                                alt="Neon">
+                            <div><strong>Happy Birthday Neon Sign</strong><small>Included in the box.</small></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary w-full mt-4 magnetic" data-strength="20">View Details</button>
+                </div>
+            </div>
+
+            <div class="service-category-card reveal-on-scroll magnetic" data-strength="5">
+                <div class="scc-image"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Festival Kit" loading="lazy"></div>
+                <div class="scc-body">
+                    <h3>திருவிழா & பூஜை பெட்டி</h3>
+                    <p>தீபாவளி, பொங்கல், பூஜை அலங்காரம் • Vibrant Diwali and home transformation supplies.</p>
+                    <div class="scc-tags"><span class="tag-premium">Combo Box</span></div>
+                    <div class="scc-sub-list">
+                        <div class="scc-sub"><img src="https://images.unsplash.com/photo-1605808361706-a41eb6064121?auto=format&fit=crop&q=80" alt="Marigold">
+                            <div><strong>10x Fluffy Marigolds</strong><small>Included in the box.</small></div>
+                        </div>
+                        <div class="scc-sub"><img
+                                src="https://images.unsplash.com/photo-1583939000240-690e17815336?auto=format&fit=crop&q=60"
+                                alt="Brass">
+                            <div><strong>Antique Brass Idol</strong><small>Hand-carved premium piece.</small></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary w-full mt-4 magnetic" data-strength="20">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title" id="packages">பிரபலமான <span class="italic-serif gradient-text">பொருட்கள்</span>
+            </h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">Trending Items • Shop premium decoration supplies.</p>
+
+            <div class="filter-btns">
+                <button class="filter-btn active magnetic" data-filter="all" data-strength="10">All Items</button>
+                <button class="filter-btn magnetic" data-filter="balloons" data-strength="10">Balloons</button>
+                <button class="filter-btn magnetic" data-filter="traditional" data-strength="10">Traditional</button>
+                <button class="filter-btn magnetic" data-filter="props" data-strength="10">Props</button>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card reveal-on-scroll" data-category="traditional">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80" alt="Kuthuvilakku" loading="lazy">
+                    <span class="product-badge">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 4.9 (120 Reviews)</div>
+                    <h3 class="font-tamil">Premium Brass Kuthuvilakku (Pair)</h3>
+                    <p>Authentic 3ft tall traditional brass lamps for auspicious beginnings.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+
+            <div class="product-card reveal-on-scroll" data-category="balloons">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Balloons" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 4.8 (85 Reviews)</div>
+                    <h3 class="font-tamil">Pastel Balloon Arch Kit (100pcs)</h3>
+                    <p>DIY premium latex balloons in mint, peach, and gold with arch strip.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+
+            <div class="product-card reveal-on-scroll" data-category="traditional">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1606216492023-e51c8b939c36?auto=format&fit=crop&q=80" alt="Thoranam" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 4.9 (200 Reviews)</div>
+                    <h3 class="font-tamil">Artificial Mango Leaf Thoranam</h3>
+                    <p>Washable, highly realistic 3-meter traditional door hanging.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+
+            <div class="product-card reveal-on-scroll" data-category="props">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1561571994-3c61c554181a?auto=format&fit=crop&q=60"
+                        alt="Neon Sign" loading="lazy">
+                    <span class="product-badge">New</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 4.7 (45 Reviews)</div>
+                    <h3 class="font-tamil">'Happy Birthday' Warm Neon Sign</h3>
+                    <p>High-quality acrylic LED sign perfect for photo backdrops.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+
+            <div class="product-card reveal-on-scroll" data-category="traditional">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1605808361706-a41eb6064121?auto=format&fit=crop&q=80" alt="Marigold" loading="lazy">
+                    <span class="product-badge">Trending</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 5.0 (310 Reviews)</div>
+                    <h3 class="font-tamil">Fluffy Artificial Marigold (Set of 5)</h3>
+                    <p>Vibrant 5ft long yellow and orange garlands for festive draping.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+
+            <div class="product-card reveal-on-scroll" data-category="props">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=60"
+                        alt="Backdrop Stand" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">⭐ 4.8 (95 Reviews)</div>
+                    <h3 class="font-tamil">Gold Metal Ring Backdrop Stand</h3>
+                    <p>Adjustable 6ft circular arch stand, perfect for floral and balloon setups.</p>
+                    <button class="btn-primary w-full magnetic" data-strength="20">Contact for Purchase</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="custom-vision-box reveal-on-scroll">
+            <h3 class="font-serif">Looking for Custom Products?</h3>
+            <p>Our product gallery is just the beginning. We specialize in bringing unique, custom-made celebration
+                supplies to life. Let's build your dream kit together.</p>
+            <a href="https://wa.me/919788742627" target="_blank" class="btn-primary magnetic" data-strength="20">Contact
+                Our Team</a>
+        </div>
+    </section>
+
+    <section class="curated-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">தேர்ந்தெடுக்கப்பட்ட <span class="italic-serif gradient-text">தொகுப்புகள்</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🏵️</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">Curated Collections • Discover handpicked items for your most cherished life events.</p>
+        </div>
+        <div class="curated-grid reveal-on-scroll">
+            <div class="curated-item magnetic" data-strength="15">
+                <div class="curated-image"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Wedding"></div>
+                <div class="curated-content">
+                    <h3>திருமணங்கள்</h3>
+                    <h4>Grand Weddings</h4>
+                    <p>Ethereal backdrops and brass essentials for a divine union.</p>
+                    <a href="#gallery" class="btn-text">View Collection <span>→</span></a>
+                </div>
+            </div>
+            <div class="curated-item magnetic" data-strength="15">
+                <div class="curated-image"><img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80" alt="Temple"></div>
+                <div class="curated-content">
+                    <h3>கோயில் திருவிழா</h3>
+                    <h4>Temple Festivals</h4>
+                    <p>Traditional ornaments and floral garlands for spiritual grandeur.</p>
+                    <a href="#gallery" class="btn-text">View Collection <span>→</span></a>
+                </div>
+            </div>
+            <div class="curated-item magnetic" data-strength="15">
+                <div class="curated-image"><img src="https://images.unsplash.com/photo-1606216492023-e51c8b939c36?auto=format&fit=crop&q=80" alt="Housewarming"></div>
+                <div class="curated-content">
+                    <h3>புதுமனை புகுவிழா</h3>
+                    <h4>Housewarming</h4>
+                    <p>Auspicious decor and lighting to welcome prosperity into your home.</p>
+                    <a href="#gallery" class="btn-text">View Collection <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section relative-z">
+        <div class="services-container">
+            <div class="services-text reveal-on-scroll">
+                <h2 class="section-title">எங்கள் <span class="italic-serif text-maroon">பிரிவுகள்</span></h2>
+                <div class="section-divider" style="justify-content: flex-start; margin: 0 0 2rem;">
+                    <div class="divider-line" style="max-width: 100px;"></div>
+                    <div class="divider-ornament">🪔</div>
+                </div>
+                <p class="section-subtitle" style="margin: 0;">உயர்தர பொருட்கள் மற்றும் நம்பகத்தன்மை. ஒவ்வொரு
+                    பொருளும் உங்கள் கொண்டாட்டத்தை சிறப்பாக்க உருவாக்கப்பட்டது • Premium quality products for every
+                    celebration.</p>
+            </div>
+            <div class="services-accordion reveal-on-scroll">
+                <div class="accordion-item active magnetic" data-strength="5">
+                    <div class="accordion-header">
+                        <h3>01. பாரம்பரிய பொருட்கள் • Traditional Products</h3>
+                        <div class="icon-wrapper"><span class="icon">+</span></div>
+                    </div>
+                    <div class="accordion-content">
+                        <p>குத்துவிளக்குகள், சிலைகள் மற்றும் பல பாரம்பரிய பொருட்கள் • We offer handcrafted traditional
+                            items like brass lamps and statues.</p>
+                    </div>
+                </div>
+                <div class="accordion-item magnetic" data-strength="5">
+                    <div class="accordion-header">
+                        <h3>02. பலூன் & அலங்காரம் • Balloons & Decor</h3>
+                        <div class="icon-wrapper"><span class="icon">+</span></div>
+                    </div>
+                    <div class="accordion-content">
+                        <p>பிறந்தநாள் மற்றும் விழாக்களுக்கான முழுமையான DIY தொகுப்புகள் • Complete DIY kits and premium
+                            balloons for birthdays and parties.</p>
+                    </div>
+                </div>
+                <div class="accordion-item magnetic" data-strength="5">
+                    <div class="accordion-header">
+                        <h3>03. பின்னணி & மேடை • Backdrops & Props</h3>
+                        <div class="icon-wrapper"><span class="icon">+</span></div>
+                    </div>
+                    <div class="accordion-content">
+                        <p>சிறந்த புகைப்படங்களுக்கான பின்னணிகள், நியான் விளக்குகள் மற்றும் ஸ்டாண்டுகள் • High-quality
+                            backdrops, neon signs, and metal stands for perfect photos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">
+                <span class="split-parent"><span class="split-child">எப்படி</span></span>
+                <span class="split-parent"><span class="split-child italic-serif gradient-text">வாங்குவது</span></span>
+            </h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">எங்கள் 4 படி செயல்முறை உங்களின் வாங்குதலை எளிதாக்குகிறது • Our
+                seamless 4-step process ensures a smooth purchase.</p>
+        </div>
+        <div class="process-grid stagger-reveal reveal-on-scroll">
+            <div class="process-step reveal-on-scroll magnetic" data-strength="8">
+                <div class="step-number">01</div>
+                <h3>ஆராயுங்கள்</h3>
+                <p>எங்கள் உயர்தர பாரம்பரிய மற்றும் நவீன பொருட்களை தேடுங்கள் • Browse our collection of premium
+                    traditional and modern products.</p>
+            </div>
+            <div class="process-step reveal-on-scroll magnetic" data-strength="8">
+                <div class="step-number">02</div>
+                <h3>தேர்ந்தெடுங்கள்</h3>
+                <p>உங்கள் தேவைக்கு ஏற்ற பொருட்களை அல்லது தொகுப்புகளை தேர்வு செய்யுங்கள் • Select the items or complete
+                    DIY kits that suit your needs.</p>
+            </div>
+            <div class="process-step reveal-on-scroll magnetic" data-strength="8">
+                <div class="step-number">03</div>
+                <h3>ஆர்டர் செய்யுங்கள்</h3>
+                <p>எங்கள் குழுவை தொடர்பு கொண்டு உங்கள் ஆர்டரை உறுதி செய்யுங்கள் • Contact our team to confirm your order
+                    details.</p>
+            </div>
+            <div class="process-step reveal-on-scroll magnetic" data-strength="8">
+                <div class="step-number">04</div>
+                <h3>டெலிவரி</h3>
+                <p>பாதுகாப்பான முறையில் பொருட்கள் உங்கள் வீடு தேடி வரும் • Get your premium supplies delivered safely to
+                    your doorstep.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-parallax relative-z">
+        <div class="vision-content reveal-on-scroll">
+            <h2 class="font-serif">"நாங்கள் பொருட்களை விற்பதில்லை; உங்கள் <span
+                    class="italic-serif text-gold">கொண்டாட்டங்களுக்கு</span> தேவையான மந்திரத்தை வழங்குகிறோம்."</h2>
+        </div>
+    </section>
+
+    <section class="journal-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">
+                <span class="split-parent"><span class="split-child">எங்கள்</span></span>
+                <span class="split-parent"><span class="split-child italic-serif gradient-text">பதிவுகள்</span></span>
+            </h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">ஆடம்பர நிகழ்வு போக்குகள், வண்ண தட்டுகள், மற்றும் பண்பாட்டு கலை பற்றிய
+                நுண்ணறிவுகள் • Insights into trends and cultural artistry.</p>
+        </div>
+        <div class="journal-grid">
+            <article class="journal-card reveal-on-scroll">
+                <div class="journal-img-box">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Trends">
+                    <span class="journal-date">ஏப்ரல் 2024</span>
+                </div>
+                <div class="journal-info">
+                    <h3>2024 அலங்கார வண்ண தட்டுகள்: பாரம்பரிய மெரூனுக்கு அப்பால்</h3>
+                    <p>தென்னிந்திய அலங்காரங்களில் சேஜ் பச்சை, எரி ஆரஞ்சு, மற்றும் தந்தவெண்மை நிறங்களின் எழுச்சி...</p>
+                    <a href="#" class="read-more">மேலும் படிக்க <span>→</span></a>
+                </div>
+            </article>
+            <article class="journal-card reveal-on-scroll">
+                <div class="journal-img-box">
+                    <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80" alt="Craft">
+                    <span class="journal-date">மார்ச் 2024</span>
+                </div>
+                <div class="journal-info">
+                    <h3>கோவில் கருப்பொருள் அலங்காரங்கள்: கலை மறுமலர்ச்சி</h3>
+                    <p>எங்கள் கைவினைஞர்கள் பண்டைய கட்டிடக்கலை அதிசயங்களை எவ்வாறு பொருட்களில் கொண்டு வருகின்றனர்...</p>
+                    <a href="#" class="read-more">மேலும் படிக்க <span>→</span></a>
+                </div>
+            </article>
+            <article class="journal-card reveal-on-scroll">
+                <div class="journal-img-box">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" alt="Modern">
+                    <span class="journal-date">பிப்ரவரி 2024</span>
+                </div>
+                <div class="journal-info">
+                    <h3>எளிமையான அலங்காரங்கள்: குறைவே அதிக மந்திரம்</h3>
+                    <p>போஹோ-சிக், பாம்பாஸ் புல், மற்றும் நுட்பமான இயற்கை பலூன் அலங்கார பொருட்கள்...</p>
+                    <a href="#" class="read-more">மேலும் படிக்க <span>→</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="testimonials-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">
+                <span class="split-parent"><span class="split-child">மகிழ்ச்சியான</span></span>
+                <span class="split-parent"><span class="split-child italic-serif">இதயங்கள்</span></span>
+            </h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">எங்களிடம் நம்பிக்கை வைத்த குடும்பங்களின் உண்மையான கதைகள் • Real stories from
+                happy families.</p>
+        </div>
+        <div class="testimonials-track" id="testimonialTrack">
+            <div class="testimonial-card reveal-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p>"The premium kuthuvilakkus we purchased were stunning. Every guest was in awe of their quality and
+                    traditional finish."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">P</div>
+                    <div><strong>Priya & Karthik</strong><span>Customer — Chennai</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p>"The DIY balloon kit was perfect for my daughter's birthday! It had everything we needed and was so
+                    easy to set up."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div><strong>Sanjay Ramanathan</strong><span>Customer — Coimbatore</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p>"The artificial marigold garlands completely transformed our home for Diwali. They look exactly like
+                    fresh flowers!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div><strong>Meena Sundaram</strong><span>Customer — Madurai</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section relative-z">
+        <div class="faq-container">
+            <div class="faq-left reveal-on-scroll">
+                <h2 class="section-title">
+                    <span class="split-parent"><span class="split-child">அடிக்கடி</span></span>
+                    <span class="split-parent"><span
+                            class="split-child italic-serif text-maroon">கேள்விகள்</span></span>
+                </h2>
+                <div class="section-divider" style="justify-content: flex-start; margin: 0 0 2rem;">
+                    <div class="divider-line" style="max-width: 100px;"></div>
+                    <div class="divider-ornament">🪔</div>
+                </div>
+                <p class="section-subtitle" style="margin: 0 0 2rem;">உங்கள் கனவு நிகழ்வு அலங்காரத்தை பதிவு செய்ய
+                    தேவையான அனைத்தும் • Everything you need to know.</p>
+                <a href="https://wa.me/919788742627" target="_blank" class="btn-primary magnetic"
+                    data-strength="20">இன்னும் கேள்விகளா?</a>
+            </div>
+            <div class="faq-right reveal-on-scroll">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h3>How long does delivery take?</h3><span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We typically process orders within 1-2 business days. Delivery across Tamil Nadu takes 3-5
+                            days, and nationwide shipping takes 5-7 business days.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h3>Do you provide installation services?</h3><span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We primarily provide premium DIY kits and high-quality standalone products that are very easy
+                            to assemble and set up yourself for any celebration.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h3>Do you ship nationwide?</h3><span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we ship our premium celebration supplies all across India. We ensure secure packaging
+                            for fragile items like brass lamps and neon signs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h3>Can I customize the product packages?</h3><span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can mix and match items or contact our team to create a custom bundle that
+                            perfectly fits your specific event requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <p class="badge magnetic text-maroon" data-strength="15"
+                style="background: rgba(128,0,0,0.05); border-color: rgba(128,0,0,0.1); font-weight: 700;">Elite Venue
+                Partners</p>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">🪔</div>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+        <div class="marquee partners-marquee">
+            <div class="marquee-content partners-track">
+                <span>RITZ CARLTON</span><span>•</span><span>THE LEELA PALACE</span><span>•</span><span>TAJ
+                    HOTELS</span><span>•</span><span>FOUR SEASONS</span><span>•</span><span>LE
+                    MERIDIEN</span><span>•</span><span>OBEROI HOTELS</span><span>•</span><span>ITC GRAND
+                    CHOLA</span><span>•</span><span>JW MARRIOTT</span><span>•</span><span>HYATT
+                    REGENCY</span><span>•</span><span>SHERATON</span><span>•</span>
+                <span>RITZ CARLTON</span><span>•</span><span>THE LEELA PALACE</span><span>•</span><span>TAJ
+                    HOTELS</span><span>•</span><span>FOUR SEASONS</span><span>•</span><span>LE
+                    MERIDIEN</span><span>•</span><span>OBEROI HOTELS</span><span>•</span><span>ITC GRAND
+                    CHOLA</span><span>•</span><span>JW MARRIOTT</span><span>•</span><span>HYATT
+                    REGENCY</span><span>•</span><span>SHERATON</span><span>•</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="spotlight-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">முதன்மைத் <span class="italic-serif gradient-text">தொகுப்புகள்</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">💎</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">Masterpiece Spotlight • A closer look at our most iconic and culturally significant pieces.</p>
+        </div>
+        <div class="spotlight-grid">
+            <div class="spotlight-card reveal-on-scroll magnetic" data-strength="10">
+                <div class="spotlight-img-box">
+                    <img src="https://images.unsplash.com/photo-1583939000240-690e17815336?auto=format&fit=crop&q=80" alt="Antique Brass Lamp">
+                    <div class="spotlight-overlay">
+                        <span class="spotlight-tag">Material: Antique Brass</span>
+                    </div>
+                </div>
+                <div class="spotlight-info">
+                    <h3>பழங்கால பித்தளை விளக்கு</h3>
+                    <h4>Antique Kuthuvilakku</h4>
+                    <p>Hand-carved by 4th generation artisans, this piece represents the eternal light of traditional Tamil households.</p>
+                    <div class="spotlight-features">
+                        <span>✨ Solid Brass</span>
+                        <span>🏺 Hand-Polished</span>
+                        <span>📏 5 Feet Tall</span>
+                    </div>
+                    <a href="https://wa.me/919788742627" target="_blank" class="btn-primary-outline magnetic" data-strength="15">Inquire Details</a>
+                </div>
+            </div>
+
+            <div class="spotlight-card reveal-on-scroll magnetic" data-strength="10" style="flex-direction: row-reverse;">
+                <div class="spotlight-img-box">
+                    <img src="https://images.unsplash.com/photo-1605808361706-a41eb6064121?auto=format&fit=crop&q=80" alt="Silk Garlands">
+                    <div class="spotlight-overlay">
+                        <span class="spotlight-tag">Artistry: Temple Grade</span>
+                    </div>
+                </div>
+                <div class="spotlight-info">
+                    <h3>கோயில் பட்டு மாலை</h3>
+                    <h4>Temple Silk Garland</h4>
+                    <p>Intricately woven with high-grade silk threads, mimicking the grandeur of Madurai Meenakshi temple ceremonies.</p>
+                    <div class="spotlight-features">
+                        <span>🌸 Premium Silk</span>
+                        <span>🎨 Vibrant Colors</span>
+                        <span>🛡️ Everlasting</span>
+                    </div>
+                    <a href="https://wa.me/919788742627" target="_blank" class="btn-primary-outline magnetic" data-strength="15">Inquire Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="packages-section relative-z">
+        <div class="section-header text-center reveal-on-scroll">
+            <h2 class="section-title">அலங்கார <span class="italic-serif gradient-text">தொகுப்புகள்</span></h2>
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <div class="divider-ornament">👑</div>
+                <div class="divider-line"></div>
+            </div>
+            <p class="section-subtitle">Collection Tiers • Explore our curated packages tailored for every scale of tradition.</p>
+        </div>
+        <div class="packages-grid reveal-on-scroll">
+            <!-- Premium Package -->
+            <div class="package-card premium magnetic" data-strength="10">
+                <div class="package-badge">Essential Tradition</div>
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80" alt="Premium Package">
+                </div>
+                <div class="package-content">
+                    <h3>Premium</h3>
+                    <p>Perfect for intimate home ceremonies and personal celebrations.</p>
+                    <ul class="package-features">
+                        <li>Standard Brass Lamps (Pair)</li>
+                        <li>Fresh Marigold Garlands</li>
+                        <li>Silk Backdrop (Essential)</li>
+                        <li>Basic Styling Guidance</li>
+                    </ul>
+                    <a href="https://wa.me/919788742627" target="_blank" class="btn-primary-outline w-full">Inquire Tier</a>
+                </div>
+            </div>
+
+            <!-- Elite Package (Featured) -->
+            <div class="package-card elite magnetic" data-strength="15">
+                <div class="package-badge">Bespoke Masterpiece</div>
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" alt="Elite Package">
+                </div>
+                <div class="package-content">
+                    <h3>Elite</h3>
+                    <p>Our most exclusive tier featuring museum-grade artifacts and full curation.</p>
+                    <ul class="package-features">
+                        <li>Artisan Hand-Carved Masterpieces</li>
+                        <li>Temple-Grade Silk Garlands</li>
+                        <li>Grand Palace-Style Backdrops</li>
+                        <li>VVIP Concierge Styling</li>
+                    </ul>
+                    <a href="https://wa.me/919788742627" target="_blank" class="btn-primary w-full glow-effect">Inquire Elite Tier</a>
+                </div>
+            </div>
+
+            <!-- Grand Package -->
+            <div class="package-card grand magnetic" data-strength="10">
+                <div class="package-badge">Cultural Splendor</div>
+                <div class="package-image">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Grand Package">
+                </div>
+                <div class="package-content">
+                    <h3>Grand</h3>
+                    <p>Designed for large weddings and grand temple-style events.</p>
+                    <ul class="package-features">
+                        <li>Multiple 5ft Kuthuvilakkus</li>
+                        <li>Exotic Floral Arrangements</li>
+                        <li>Extensive Traditional Props</li>
+                        <li>Full Venue Transformation</li>
+                    </ul>
+                    <a href="https://wa.me/919788742627" target="_blank" class="btn-primary-outline w-full">Inquire Tier</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-us" class="contact-section-v4 relative-z">
+        <div class="container">
+            <div class="section-header text-center reveal-on-scroll">
+                <h2 class="section-title">தொடர்பு <span class="italic-serif text-maroon">கொள்ளுங்கள்</span></h2>
+                <div class="section-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-ornament">🪔</div>
+                    <div class="divider-line"></div>
+                </div>
+                <p class="section-subtitle">Have a question or ready to book? We'd love to hear from you.</p>
+            </div>
+
+            <div class="contact-v4-grid">
+                <div class="contact-v4-info reveal-on-scroll">
+                    <div class="info-card">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <h4>Our Studio</h4>
+                                <p>No. 12, Temple Street, Mylapore, Chennai - 600004</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <h4>Call Us</h4>
+                                <p>+91 97887 42627</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">✉️</div>
+                            <div class="info-text">
+                                <h4>Email Us</h4>
+                                <p>hello@vanakamvandhanam.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-v4-form-box reveal-on-scroll">
+                    <form class="v4-form contact-form-premium">
+                        <div class="form-row">
+                            <input type="text" placeholder="Name" required>
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <input type="text" placeholder="Subject" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn-primary w-full magnetic glow-effect">Send Message / செய்தியை
+                            அனுப்பு</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer relative-z">
+        <div class="footer-bg-animation"></div>
+        <div class="footer-top">
+            <div class="footer-brand reveal-on-scroll">
+                <img src="image.png" alt="வணக்கம் வந்தனம் Logo"
+                    style="height: 80px; width: auto; margin-bottom: 1rem; filter: drop-shadow(0 2px 10px rgba(255,179,0,0.3));">
+                <h2 class="font-serif">வணக்கம் <span class="text-gold">வந்தனம்</span></h2>
+                <p>பாரம்பரிய பண்பாட்டு மரபுடன் நினைவுகளை படைக்கிறோம் • Crafting memories with rich heritage and modern
+                    luxury.</p>
+            </div>
+            <div class="footer-links reveal-on-scroll">
+                <h3>Quick Links</h3>
+                <a href="#gallery" class="magnetic" data-strength="10">Products</a>
+                <a href="#services" class="magnetic" data-strength="10">Categories</a>
+                <a href="#contact-us" class="magnetic" data-strength="10">Contact Us</a>
+            </div>
+            <div class="footer-contact reveal-on-scroll">
+                <h3>Connect</h3>
+                <p>Email: hello@vanakamvandhanam.com</p>
+                <p>Phone: +91 97887 42627</p>
+                <div class="social-icons">
+                    <a href="#" class="magnetic" data-strength="20">IG</a>
+                    <a href="#" class="magnetic" data-strength="20">FB</a>
+                    <a href="#" class="magnetic" data-strength="20">WA</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 வணக்கம் வந்தனம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை • All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="Back to Top">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+        </svg>
+    </button>
+
+    <!-- AI Stylist Modal -->
+    <div class="modal-overlay" id="stylistModal">
+        <div class="modal-content">
+            <button class="close-modal magnetic" data-strength="15">&times;</button>
+            <div class="modal-header">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--accent-gold)">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                </svg>
+                <h3>Smart Product Guide</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p class="italic">Describe your vision, and let our AI suggest the perfect product collection.</p>
+                <div class="input-group">
+                    <label>Celebration Type</label>
+                    <input type="text" id="aiEvent" placeholder="e.g. Traditional Home Decor">
+                </div>
+                <div class="input-group">
+                    <label>Palette & Vibe</label>
+                    <input type="text" id="aiPalette" placeholder="e.g. Royal Maroon & Gold">
+                </div>
+                <button class="btn-primary w-full magnetic" data-strength="20" id="generateBtn">Generate Magic</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919788742627" target="_blank" class="floating-wa magnetic" data-strength="30">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <!-- Image Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img src="" alt="Lightbox" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
